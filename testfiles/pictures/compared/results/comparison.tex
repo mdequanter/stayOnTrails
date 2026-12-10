@@ -1,0 +1,40 @@
+% ---- Benodigde packages: \usepackage{booktabs} ----
+\begin{table*}[t]
+\centering
+\small
+\caption{Zero-shot path segmentation on 91 manually verified real-world images, comparing a model trained on simulated data (unrealsim) with a model trained on real-world data (laerbeekbos). Pixel metrics are computed per image on the binary path mask at a confidence threshold of 0.5 (input size 640) and reported as mean $\pm$ standard deviation over images; images without a prediction count as IoU 0. The 95\% confidence interval of the mean IoU is obtained by bootstrapping (10000 resamples). Boundary F1 uses a tolerance of 0.8\% of the image diagonal. Mask mAP is computed over all confidence thresholds.}
+\label{tab:model-comparison}
+\begin{tabular}{llcccccccc}
+\toprule
+Test set & Model & mIoU (\%) & 95\% CI & Dice (\%) & Precision (\%) & Recall (\%) & BF1 (\%) & mAP$_{50}^{m}$ & mAP$_{50:95}^{m}$ \\
+\midrule
+Laerbeekbos, autumn (unseen season) ($n=48$) & unrealsim & 24.8 $\pm$ 30.9 & [16.5, 33.8] & 30.7 $\pm$ 37.3 & 39.7 $\pm$ 48.0 & 25.6 $\pm$ 31.7 & 9.7 $\pm$ 14.1 & 81.7 & 40.9 \\
+ & laerbeekbos & \textbf{77.7 $\pm$ 37.9} & [66.9, 87.7] & \textbf{79.4 $\pm$ 38.6} & \textbf{80.4 $\pm$ 39.0} & \textbf{78.6 $\pm$ 38.4} & \textbf{54.9 $\pm$ 31.0} & \textbf{93.3} & \textbf{86.6} \\
+\midrule
+Other Belgian parks (unseen environments) ($n=43$) & unrealsim & 55.1 $\pm$ 39.4 & [43.3, 66.4] & 60.7 $\pm$ 42.0 & 61.0 $\pm$ 42.1 & 63.2 $\pm$ 44.1 & 42.4 $\pm$ 33.4 & 89.3 & 49.4 \\
+ & laerbeekbos & \textbf{67.4 $\pm$ 39.1} & [55.2, 78.5] & \textbf{71.4 $\pm$ 40.3} & \textbf{71.1 $\pm$ 40.7} & \textbf{72.7 $\pm$ 41.3} & \textbf{59.6 $\pm$ 37.2} & \textbf{92.5} & \textbf{69.5} \\
+\midrule
+All test images ($n=91$) & unrealsim & 39.1 $\pm$ 38.1 & [31.3, 46.8] & 44.9 $\pm$ 42.2 & 49.7 $\pm$ 46.3 & 43.4 $\pm$ 42.3 & 25.2 $\pm$ 29.9 & 85.4 & 44.4 \\
+ & laerbeekbos & \textbf{72.8 $\pm$ 38.6} & [64.8, 80.4] & \textbf{75.6 $\pm$ 39.4} & \textbf{76.0 $\pm$ 39.8} & \textbf{75.8 $\pm$ 39.7} & \textbf{57.1 $\pm$ 34.0} & \textbf{93.4} & \textbf{78.7} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Domain gap: mask mAP$_{50:95}$ on each model's own validation split (in-domain, as recorded at the end of training) versus on the real-world test set of this study ($n=91$).}
+\label{tab:domain-gap}
+\begin{tabular}{llccc}
+\toprule
+Model & Training data & In-domain & Real-world & $\Delta$ (pp) \\
+\midrule
+unrealsim & Simulation (Unreal Engine) & 87.7 & 44.4 & -43.3 \\
+laerbeekbos & Real world (Laerbeekbos) & 83.0 & 78.7 & -4.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---- Tekst: nalezen en aanpassen waar nodig ----
+\paragraph{Generalization to unseen environments and seasons.}
+To assess generalization beyond the training distribution, both models were evaluated zero-shot on 91 real-world images that were not used for training (9 additional images were excluded during manual verification because the path was ambiguous). The test set contains 48 images of the Laerbeekbos recorded in autumn, a season not represented in the training data, and 43 images from other Belgian parks that were never seen during training. Table~\ref{tab:model-comparison} summarizes the results. Although the simulation-trained model (unrealsim) reaches a mask mAP$_{50:95}$ of 87.7\% on its own (simulated) validation split, this drops to 44.4\% on real-world images (Table~\ref{tab:domain-gap}), with a mean IoU of 39.1\% and a path detected in only 56.0\% of the images. The model trained on real-world data (laerbeekbos) retains a mask mAP$_{50:95}$ of 78.7\% (in-domain: 83.0\%) and a mean IoU of 72.8\% (95\% CI [64.8, 80.4]), significantly higher than the simulation-trained model ($\Delta$IoU $= +33.7$~pp, 95\% CI [+23.4, +44.3], Wilcoxon signed-rank $p<0.001$). On the unseen season, laerbeekbos reaches a mean IoU of 77.7\% versus 24.8\% for unrealsim ($\Delta$IoU $= +53.0$~pp, $p<0.001$). In the unseen parks, laerbeekbos reaches a mean IoU of 67.4\% versus 55.1\% for unrealsim ($\Delta$IoU $= +12.3$~pp, $p=0.051$); this difference is not statistically significant at the 5\% level, although laerbeekbos achieves a higher mask mAP$_{50:95}$ (69.5\% vs.\ 49.4\%). These results indicate that the simulation-trained model does not transfer well to real-world conditions, whereas the model trained on real-world data generalizes to an unseen season. In unseen environments it also scores higher on all metrics, although the difference in IoU does not reach statistical significance on the present test set.

@@ -1,0 +1,13 @@
+% requires \usepackage{booktabs}
+\begin{table*}[t]
+\centering
+\caption{Evaluated on 91 manually verified frames (9 further frames excluded during manual verification because the path was ambiguous) (path class); frames without a prediction count as IoU 0. Pixel metrics: mean ± SD over frames at confidence 0.5, input size 640; 95% CI by bootstrap (10000 resamples) of the mean IoU; Boundary F1 tolerance 0.8% of the image diagonal (contour pixels within 5 px of the frame edge ignored); mask mAP over all confidence thresholds. Time = pre-process + inference + post-process on CPU (Intel64 Family 6 Model 197 Stepping 2, GenuineIntel).}
+\label{tab:generalization}
+\begin{tabular}{lccccccccc}
+\toprule
+Model & mIoU & 95\% CI & Dice & Precision & Recall & Boundary F1 & mAP$_{50}^{mask}$ & mAP$_{50:95}^{mask}$ & ms \\
+\midrule
+unrealsim & 39.1 $\pm$ 38.1 & [31.3, 46.8] & 44.9 $\pm$ 42.2 & 49.7 $\pm$ 46.3 & 43.4 $\pm$ 42.3 & 25.2 $\pm$ 29.9 & 85.4 & 44.4 & 25.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}
